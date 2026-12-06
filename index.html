@@ -68,22 +68,22 @@
     border-bottom: 1px solid var(--line-soft);
   }
   .bar-in {
-    padding: 16px 40px;
+    max-width: none; margin: 0; padding: 16px clamp(20px, 4vw, 64px);
     display: flex; align-items: baseline; justify-content: space-between;
   }
   .logo { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; color: var(--text); }
   .logo span { color: var(--text-3); font-weight: 400; }
   .bar-note { font-size: 13px; color: var(--text-3); }
 
-  .wrap { padding: 0 40px 96px; }
+  .wrap { max-width: none; margin: 0; padding: 0 clamp(20px, 4vw, 64px) 96px; min-height: 100vh; }
 
   /* ---------- hero ---------- */
-  .hero { padding: 96px 0 56px; }
+  .hero { padding: 72px 0 40px; max-width: 760px; }
   .hero h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; }
   .hero p { margin-top: 16px; font-size: 17px; color: var(--text-2); line-height: 1.6; }
 
   /* ---------- condition pills ---------- */
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 48px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 40px; }
   .pill {
     font-family: var(--font);
     border: 1px solid var(--line);
@@ -103,17 +103,14 @@
   /* ---------- panels ---------- */
   .fade { transition: opacity .28s ease, transform .28s ease; }
   .fade.out { opacity: 0; transform: translateY(6px); }
-  .cond-sub { font-size: 15px; color: var(--text-2); margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 700px) {
-    .grid { grid-template-columns: 1fr; }
-    .wrap, .bar-in { padding-left: 20px; padding-right: 20px; }
-  }
+  .cond-sub { font-size: 15px; color: var(--text-2); margin-bottom: 24px; max-width: 560px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 32px;
+    padding: 26px;
   }
   .panel h2 {
     font-size: 12px; font-weight: 600; text-transform: uppercase;
@@ -169,8 +166,46 @@
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     font-size: 12.5px; color: var(--text-3);
   }
+
+  .panel.wide { margin-top: 16px; }
+  .more { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 16px; background: var(--bg); }
+  .card small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin-bottom: 4px; }
+  .card span { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+  .facts ul, .gen ul { list-style: none; }
+  .facts li, .gen li { padding: 11px 0 11px 22px; border-top: 1px solid var(--line-soft); font-size: 14.5px; color: var(--text-2); position: relative; line-height: 1.6; }
+  .facts li:first-child, .gen li:first-child { border-top: 0; }
+  .facts li::before, .gen li::before { content: "\2726"; position: absolute; left: 0; color: var(--green); font-size: 12px; top: 14px; }
+  .gen { margin-top: 56px; }
+  .gen h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .gen > p { color: var(--text-2); font-size: 15px; margin-bottom: 16px; }
+
+  .rescue { margin-top: 56px; }
+  .rescue h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .rescue > p { color: var(--text-2); font-size: 15px; margin-bottom: 16px; max-width: 560px; }
+  .rescue .pills { margin: 0 0 20px; }
+  .rcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .rcols { grid-template-columns: 1fr; } }
+  .rcol { border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px; background: var(--bg); font-size: 14.5px; color: var(--text-2); line-height: 1.6; }
+  .rcol b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .rcol.t b { color: var(--green); } .rcol.s b { color: var(--red); } .rcol.k b { color: var(--amber); }
+  .rwarn { margin-top: 14px; font-size: 13px; color: var(--text-3); }
+
+  .lab { margin-top: 56px; }
+  .lab h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .lab > p { color: var(--text-2); font-size: 15px; margin-bottom: 18px; max-width: 560px; }
+  .inp { font-family: var(--font); width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 12px; padding: 11px 14px; font-size: 14.5px; }
+  textarea.inp { min-height: 96px; resize: vertical; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .row .inp { flex: 1; min-width: 100px; }
+  .tout { margin-top: 14px; font-size: 14.5px; color: var(--text-2); line-height: 1.65; }
+  .tout b { color: var(--text); }
+  .chk { display: block; font-size: 14px; padding: 3px 0; color: var(--text-2); }
+  .shop { columns: 2; margin-top: 10px; }
+  .btn.sm { padding: 9px 18px; font-size: 13.5px; }
+  .dn { color: var(--green); font-weight: 600; }
+  @media (min-width: 1400px) { .lab .grid { grid-template-columns: repeat(4, 1fr); } .more { grid-template-columns: repeat(5, 1fr); } }
 </style>
-<base target="_blank">
 </head>
 <body>
 
@@ -202,6 +237,8 @@
         <div id="meals"></div>
       </div>
     </div>
+    <div class="panel wide"><h2>More meal ideas</h2><div class="more" id="more"></div></div>
+    <div class="panel wide facts"><h2>Did you know?</h2><ul id="facts"></ul></div>
     <div class="tip" id="tip"></div>
     <div class="actions">
       <button class="btn" id="get">Copy this meal plan</button>
@@ -209,6 +246,62 @@
       <span class="copied" id="copied">Copied to clipboard</span>
     </div>
   </div>
+
+  <section class="lab">
+    <h3>kemp lab</h3>
+    <p>Four small tools that follow whichever diet you picked above: <span class="dn" id="lc-diet"></span>.</p>
+    <div class="grid">
+      <div class="panel">
+        <h2>Label scanner</h2>
+        <textarea class="inp" id="lc-in" placeholder="Paste the ingredients from a food label..."></textarea>
+        <div class="row"><button class="btn sm" id="lc-go">Scan for flags</button></div>
+        <div class="tout" id="lc-out"></div>
+      </div>
+      <div class="panel">
+        <h2>Protein target</h2>
+        <div class="row" style="margin-top:0"><input class="inp" id="pr-w" type="number" min="1" placeholder="Weight">
+          <select class="inp" id="pr-u"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+        <div class="row"><select class="inp" id="pr-s"><option value="0.8,1">Everyday healthy adult</option><option value="1,1.5">During cancer treatment</option><option value="1.2,1.5">Healing after surgery</option></select></div>
+        <div class="row"><button class="btn sm" id="pr-go">Work it out</button></div>
+        <div class="tout" id="pr-out"></div>
+      </div>
+      <div class="panel">
+        <h2>7-day plan + shopping list</h2>
+        <div id="plan"></div>
+        <div class="shop" id="shop"></div>
+        <div class="row"><button class="btn sm" id="pl-new">Reshuffle week</button><button class="btn sm ghost" id="pl-copy">Copy plan + list</button></div>
+        <div class="tout" id="pl-msg"></div>
+      </div>
+      <div class="panel">
+        <h2>What worked? food diary</h2>
+        <input class="inp" id="jr-f" placeholder="What did you eat? e.g. ginger tea">
+        <div class="row"><button class="btn sm ghost" data-m="good">&#128578; felt good</button><button class="btn sm ghost" data-m="ok">&#128528; okay</button><button class="btn sm ghost" data-m="rough">&#129314; felt rough</button></div>
+        <div class="tout" id="jr-out"></div>
+        <div class="row"><button class="btn sm ghost" id="jr-clr">Clear diary</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rescue panel">
+    <h3>Symptom rescue</h3>
+    <p>Not sure what to eat because of how you feel today? Pick a symptom for quick swaps. It works with any diet above.</p>
+    <div class="pills" id="sympills"></div>
+    <div class="rcols" id="rcols"></div>
+    <div class="rwarn">Call your care team if a symptom is severe, lasts more than a day or two, or stops you eating or drinking.</div>
+  </section>
+
+  <section class="gen panel">
+    <h3>Food facts for everyone</h3>
+    <p>Well-studied, mainstream nutrition science, whatever your diet.</p>
+    <ul>
+      <li>Cooked tomatoes release more lycopene, an antioxidant, than raw ones. A little olive oil helps your body absorb it.</li>
+      <li>Cooked-then-cooled rice and potatoes form resistant starch, which behaves like fibre and feeds friendly gut bacteria.</li>
+      <li>Vitamin C (citrus, peppers, berries) helps you absorb iron from plant foods like lentils and spinach.</li>
+      <li>Vitamins A, D, E and K are fat-soluble, so a little healthy fat in a meal helps your body use them.</li>
+      <li>In the American Gut Project, people eating 30+ different plant foods a week had more diverse gut microbes than those eating 10 or fewer.</li>
+      <li>Protein spread across the day (roughly 20-30 g per meal) supports muscle repair better than one big serving at dinner.</li>
+    </ul>
+  </section>
 
   <footer>
     <span>educational tool — not medical advice. always follow your care team.</span>
@@ -283,6 +376,22 @@ const D = {
         ["dinner","baked fish, pumpkin mash, steamed greens"]],
     t: "healing needs protein at every meal, plus vitamin C for collagen."}
 };
+const X = {
+  keto: { m: [["breakfast","chia pudding with coconut milk and a few raspberries"],["lunch","chicken lettuce wraps with avocado and mayo"],["dinner","pan-seared steak, garlic mushrooms, buttered asparagus"],["dinner","cauliflower-crust pizza with mozzarella and olives"],["snack","hard-boiled eggs and olives"]],
+    x: ["The ketogenic diet was developed in the early 1920s to treat epilepsy, and it is still used today for drug-resistant epilepsy, especially in children.","Many people get 'keto flu' in week one: tiredness and headache as the body adapts. Extra water and salt often help.","Fat is very filling, so most people on keto naturally eat fewer calories without counting."]},
+  gf: { m: [["breakfast","buckwheat pancakes with blueberries (buckwheat is not wheat)"],["lunch","corn tortilla tacos with black beans and salsa"],["dinner","rice noodle stir-fry with tofu and tamari"],["dinner","lentil shepherd's pie with mashed potato topping"],["snack","hummus with carrot and cucumber sticks"]],
+    x: ["Celiac disease affects roughly 1 in 100 people worldwide, and many don't know they have it.","Oats are naturally gluten-free but often cross-contaminated in processing, so look for 'certified gluten-free'.","Regular soy sauce contains wheat. Tamari is often wheat-free, but check the label."]},
+  dia: { m: [["breakfast","chia and berry overnight oats with plain yogurt"],["lunch","chickpea salad with cucumber, tomato and olive oil"],["dinner","turkey-stuffed peppers with a side salad"],["dinner","grilled chicken, barley and steamed broccoli"],["snack","apple slices with almond butter"]],
+    x: ["Fibre slows how fast sugar enters your blood, which is why whole foods beat juice and refined grains.","Studies show a 10-15 minute walk after a meal can lower the post-meal blood sugar rise.","Eating vegetables and protein before the carbs in a meal tends to produce a smaller glucose spike."]},
+  heart: { m: [["breakfast","overnight oats with apple, cinnamon and walnuts"],["lunch","lentil and vegetable soup with whole-grain bread"],["dinner","grilled sardines on whole-grain toast with tomato"],["dinner","chickpea and vegetable stew with herbs"],["snack","an orange and a few unsalted almonds"]],
+    x: ["The PREDIMED trial in Spain found a Mediterranean diet with olive oil or nuts cut major cardiovascular events by about 30%.","Oats contain beta-glucan, a fibre shown to help lower LDL ('bad') cholesterol.","Most dietary sodium comes from processed and restaurant food, not the salt shaker."]},
+  chemo: { m: [["breakfast","plain scrambled eggs on soft toast"],["lunch","cold chicken and rice salad (less smell, easier to eat)"],["snack","banana, yogurt and oat milk smoothie"],["snack","chilled melon cubes or homemade fruit ice pops"],["dinner","mashed potato with butter and soft shredded turkey"]],
+    x: ["A metallic taste is common during chemo. Plastic cutlery and tart flavours (if no mouth sores) can help.","Rinsing your mouth with a little baking soda and water before meals can freshen taste. Ask your team first.","Some trials suggest ginger may modestly ease nausea alongside standard anti-nausea medicine. Always check with your oncology team."]},
+  neutro: { m: [["breakfast","cooked oatmeal with pasteurized milk and cooked apple"],["lunch","pasteurized grilled cheese with canned tomato soup"],["dinner","baked chicken, rice and well-cooked carrots"],["dinner","pasta with a well-cooked meat sauce"],["snack","canned fruit with pasteurized yogurt"]],
+    x: ["Neutrophils are the white cells that fight bacteria. When they are low, food safety matters most.","Evidence for strict 'neutropenic diets' is mixed, and many centres now focus on food safety: hand washing, thorough cooking, safe storage.","Refrigerate leftovers within 2 hours and eat them within about 2 days."]},
+  postop: { m: [["breakfast","scrambled eggs on soft toast with orange segments"],["lunch","lentil and vegetable puree soup"],["dinner","baked salmon with mashed sweet potato"],["snack","cottage cheese with peaches"],["snack","smoothie of milk, yogurt, banana and peanut butter"]],
+    x: ["Healing raises protein needs: the body uses it to rebuild tissue and make collagen.","Vitamin C and zinc both support wound healing, and both are found in a normal varied diet.","Pain medicines can cause constipation, so fluids and gentle fibre help."]}
+};
 const pillsEl = document.getElementById('pills');
 const keys = Object.keys(D);
 let cur = 'keto';
@@ -304,6 +413,8 @@ function render(animate) {
       '<div class="food"><span class="dot ' + x[0] + '"></span><div><div class="food-label ' + x[0] + '">' + names[x[0]] + '</div><div class="food-items">' + x[1] + '</div></div></div>').join('');
     document.getElementById('meals').innerHTML = d.m.map(x =>
       '<div class="meal"><div class="meal-time">' + x[0] + '</div><div class="meal-body"><b>' + x[1].split(',')[0] + '</b><span>' + x[1].slice(x[1].indexOf(',') + 1).trim() + '</span></div></div>').join('');
+    document.getElementById('more').innerHTML = X[cur].m.map(x => '<div class="card"><small>' + x[0] + '</small><span>' + x[1] + '</span></div>').join('');
+    document.getElementById('facts').innerHTML = X[cur].x.map(x => '<li>' + x + '</li>').join('');
     document.getElementById('tip').textContent = d.t;
     document.title = 'kemp — ' + d.n;
     body.classList.remove('out');
@@ -325,6 +436,88 @@ document.getElementById('next').onclick = () => {
   render(true);
   window.scrollTo({ top: pillsEl.offsetTop - 80, behavior: 'smooth' });
 };
+const SY = {
+  "nausea": ["Small, frequent meals; dry or cold foods like toast, crackers, rice, banana; ginger tea; sip fluids between meals.","Greasy, fried or strongly scented food; big meals; lying flat right after eating.","Let someone else cook if you can. Cooking smells are a common trigger, and cold food has less smell."],
+  "metallic taste": ["Eggs, poultry, dairy or beans instead of red meat; cold or room-temperature food; marinades with something sweet or tart.","Metal cutlery (use plastic), and red meat if it tastes off.","Sugar-free lemon drops or mints before eating can reset your mouth. Skip the tart ones if you have mouth sores."],
+  "mouth sores": ["Soft, cool foods: yogurt, smoothies, mashed potato, scrambled eggs, ice pops, soft pasta.","Citrus, tomato, spicy, salty, crunchy or very hot foods.","Drink through a straw and let hot food cool to lukewarm so it doesn't touch the sore spots."],
+  "no appetite": ["Eat by the clock every 2-3 hours. Drinkable calories: milkshakes, smoothies, soups.","Filling up on low-calorie drinks (tea, water) right before a meal.","Boost without eating more: stir olive oil, nut butter, grated cheese or milk powder into foods you already tolerate. Eat the biggest meal when you feel best, often the morning."],
+  "dry mouth": ["Moist foods with sauce, gravy or broth; soups, stews, soft fruit; frequent sips of water.","Dry crackers, toast, alcohol and heavy caffeine.","Sugar-free gum or sour-free lozenges encourage saliva. Keep up dental care, since dry mouth raises cavity risk."],
+  "constipation": ["Fluids first, then gradual fibre: oats, prunes, pears, chia, cooked vegetables. A warm drink in the morning can help.","Adding lots of fibre without enough water, which can make it worse.","Gentle movement like a short walk helps your gut. Ask your team about a laxative if nothing works."],
+  "diarrhea": ["Small meals of bananas, rice, applesauce, toast, potatoes; oral rehydration drinks; clear broths.","Greasy food, lots of sugar, sugar alcohols (in 'sugar-free' gum and sweets), caffeine and alcohol.","Dehydration is the main risk, so keep sipping fluids. Contact your team if it lasts over 24-48 hours or you feel dizzy."]
+};
+const syp = document.getElementById('sympills'), rc = document.getElementById('rcols');
+function showSy(k) {
+  [...syp.children].forEach(b => b.classList.toggle('on', b.textContent === k));
+  const v = SY[k];
+  rc.innerHTML = '<div class="rcol t"><b>Try</b>' + v[0] + '</div><div class="rcol s"><b>Skip</b>' + v[1] + '</div><div class="rcol k"><b>Trick</b>' + v[2] + '</div>';
+}
+Object.keys(SY).forEach(k => {
+  const b = document.createElement('button');
+  b.className = 'pill'; b.textContent = k; b.onclick = () => showSy(k);
+  syp.appendChild(b);
+});
+showSy('nausea');
+const $ = id => document.getElementById(id);
+const LC = {
+  keto: ["sugar","syrup","dextrose","maltose","maltodextrin","fructose","glucose","honey","molasses","flour","starch","wheat","rice","corn","oat","potato"],
+  gf: ["wheat","barley","rye","malt","spelt","semolina","farro","durum","kamut","triticale","brewer","flour","oat","soy sauce"],
+  dia: ["sugar","syrup","dextrose","maltose","maltodextrin","fructose","glucose","honey","molasses","enriched","white flour"],
+  heart: ["sodium","salt","msg","monosodium","hydrogenated","shortening","lard","bacon","nitrite","nitrate","cured","palm"],
+  chemo: ["raw","unpasteurized","sprout","alcohol","wine","beer"],
+  neutro: ["raw","unpasteurized","sprout","mold","blue cheese","brie","undercooked","kombucha"],
+  postop: ["alcohol","sugar","syrup","hydrogenated","dextrose"]
+};
+$('lc-go').onclick = () => {
+  const t = $('lc-in').value.toLowerCase();
+  if (!t.trim()) { $('lc-out').textContent = 'Paste an ingredient list first.'; return; }
+  const hits = LC[cur].filter(w => new RegExp('\\b' + w).test(t));
+  $('lc-out').innerHTML = hits.length
+    ? '<b>' + hits.length + ' flag' + (hits.length > 1 ? 's' : '') + ':</b> ' + hits.join(', ') + '. Worth a closer look for the ' + D[cur].n + ' diet.'
+    : 'No flagged words for the ' + D[cur].n + ' diet. This is a keyword check only, so still read the full label.';
+};
+$('pr-go').onclick = () => {
+  let w = parseFloat($('pr-w').value);
+  if (!(w > 0)) { $('pr-out').textContent = 'Enter your weight first.'; return; }
+  if ($('pr-u').value === 'lb') w /= 2.2046;
+  const r = $('pr-s').value.split(',').map(Number);
+  const a = Math.round(w * r[0]), b = Math.round(w * r[1]), m = (a + b) / 2;
+  $('pr-out').innerHTML = '<b>About ' + a + '-' + b + ' g protein a day.</b><br>For scale, ' + Math.round(m) + ' g is roughly ' + Math.round(m / 6) + ' eggs, or ' + Math.round(m / 17) + ' cups of Greek yogurt, or ' + (m / 31).toFixed(1) + ' chicken breasts (100 g), or ' + Math.round(m / 18) + ' cups of cooked lentils. Mix them across the day. <span class="rwarn">With kidney or liver disease, ask your doctor before raising protein.</span>';
+};
+let plan = [], shop = [];
+const pickOne = (a, prev) => { if (!a.length) return '-'; let c; do { c = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && c === prev); return c; };
+function buildPlan() {
+  const L = ['breakfast', 'lunch', 'snack', 'dinner'], pool = {}, prev = {};
+  L.forEach(l => pool[l] = D[cur].m.concat(X[cur].m).filter(x => x[0] === l).map(x => x[1]));
+  plan = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => { const r = { d }; L.forEach(l => { r[l] = pickOne(pool[l], prev[l]); prev[l] = r[l]; }); return r; });
+  $('plan').innerHTML = plan.map(r => '<div class="meal"><div class="meal-time">' + r.d + '</div><div class="meal-body"><b>' + r.breakfast + '</b><span>lunch: ' + r.lunch + ' &middot; snack: ' + r.snack + ' &middot; dinner: ' + r.dinner + '</span></div></div>').join('');
+  shop = D[cur].f[0][1].split(',').map(x => x.trim());
+  $('shop').innerHTML = shop.map(i => '<label class="chk"><input type="checkbox"> ' + i + '</label>').join('');
+}
+$('pl-new').onclick = buildPlan;
+$('pl-copy').onclick = () => {
+  const t = 'kemp 7-day ' + D[cur].n + ' plan\n\n' + plan.map(r => r.d + ': ' + r.breakfast + ' | ' + r.lunch + ' | ' + r.snack + ' | ' + r.dinner).join('\n') + '\n\nshopping list: ' + shop.join(', ');
+  const ok = () => { $('pl-msg').textContent = 'Copied to clipboard'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(() => alert(t)); else alert(t);
+};
+let log = [];
+try { log = JSON.parse(localStorage.getItem('kemp_log') || '[]'); } catch (e) {}
+function drawLog() {
+  const g = {}, r = {};
+  log.forEach(e => { if (e.m === 'good') g[e.f] = (g[e.f] || 0) + 1; if (e.m === 'rough') r[e.f] = (r[e.f] || 0) + 1; });
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0] + ' x' + x[1]).join(', ') || 'nothing yet';
+  $('jr-out').innerHTML = '<b>Worked for you:</b> ' + top(g) + '<br><b>Went rough:</b> ' + top(r) + '<br><span class="rwarn">' + log.length + ' entries, saved on this device only.</span>';
+}
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+  const f = $('jr-f').value.toLowerCase().replace(/[<>&]/g, '').trim();
+  if (!f) return;
+  log.push({ f, m: b.dataset.m });
+  try { localStorage.setItem('kemp_log', JSON.stringify(log)); } catch (e) {}
+  $('jr-f').value = ''; drawLog();
+});
+$('jr-clr').onclick = () => { log = []; try { localStorage.removeItem('kemp_log'); } catch (e) {} drawLog(); };
+function refreshTools() { $('lc-diet').textContent = D[cur].n; $('lc-out').textContent = ''; $('pl-msg').textContent = ''; buildPlan(); }
+const _r = render; render = function (a) { _r(a); refreshTools(); };
+drawLog();
 render(false);
 </script>
 </body>
