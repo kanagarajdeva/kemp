@@ -16,7 +16,7 @@
 <title>kemp — diet &amp; recovery planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fbfbf9;
@@ -224,6 +224,63 @@
   @keyframes legs { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
   @keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
   @media (prefers-reduced-motion: reduce) { #pet .leg, #pet .tail { animation: none; } }
+  .hero .fox-line { margin-top: 10px; font-size: 15px; color: var(--text-3); }
+
+  [hidden] { display: none !important; }
+  .nav { display: flex; gap: 22px; font-size: 13.5px; }
+  .nav a { color: var(--text-3); text-decoration: none; font-weight: 500; padding-bottom: 3px; border-bottom: 1.5px solid transparent; transition: color .2s; }
+  .nav a:hover { color: var(--text); }
+  .nav a.on { color: var(--text); border-color: var(--text); }
+  .prod { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; padding-top: 48px; align-items: start; }
+  @media (max-width: 900px) { .prod { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; } }
+  .prod-media { position: relative; }
+  .car { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); scrollbar-width: none; }
+  .car::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; height: clamp(380px, 64vh, 640px); position: relative; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .s3d { background: radial-gradient(ellipse at 50% 38%, var(--surface), var(--bg)); }
+  #jar3d { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .shint { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-size: 12.5px; color: var(--text-3); pointer-events: none; }
+  .cb { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; }
+  .cb.prev { left: 12px; } .cb.next { right: 12px; }
+  .cb:hover { border-color: var(--text-3); }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; padding: 0; transition: all .25s; }
+  .dots button.on { background: var(--text); width: 22px; border-radius: 99px; }
+  .kick { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--green); }
+  .prod-info h1 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin: 10px 0 8px; }
+  .prod-info .sub { font-family: "Lora", Georgia, serif; font-style: italic; color: var(--text-3); font-size: 15px; margin-bottom: 20px; }
+  .prod-info p { font-size: 16px; color: var(--text-2); line-height: 1.7; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+  .chips span { font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 99px; background: var(--green-bg); color: var(--green); }
+  .why { border-top: 1px solid var(--line-soft); margin-top: 22px; padding-top: 18px; }
+  .why h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--text-3); margin-bottom: 6px; }
+  .why li { list-style: none; padding: 9px 0 9px 22px; position: relative; font-size: 15px; color: var(--text-2); }
+  .why li::before { content: "\2726"; position: absolute; left: 0; color: var(--green); font-size: 12px; top: 12px; }
+  .fine { font-size: 12.5px !important; color: var(--text-3) !important; margin-top: 18px; }
+
+  .cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .cta-note { font-size: 13px; color: var(--text-3); }
+  dialog#pre { border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--text); padding: 28px; width: min(480px, 92vw); max-height: 92vh; overflow-y: auto; margin: auto; }
+  dialog#pre::backdrop { background: rgba(0,0,0,.5); backdrop-filter: blur(3px); }
+  #pre h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+  #pre .psub { font-size: 14px; color: var(--text-2); margin: 6px 0 4px; line-height: 1.55; }
+  .fl { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  .fl small { font-weight: 400; color: var(--text-3); }
+  .achips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ach { position: relative; }
+  .ach input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .ach span { display: block; font-size: 13px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--text-2); }
+  .ach input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .ach input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+  .nutwarn { margin-top: 10px; font-size: 13px; color: var(--amber); background: var(--amber-bg); border-radius: 10px; padding: 8px 12px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--text-3); margin-top: 16px; line-height: 1.5; }
+  .consent input { margin-top: 3px; }
+  .perr { color: var(--red); font-size: 13px; margin-top: 12px; }
+  .pbtns { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .hp { position: absolute; left: -9999px; }
+  .pdone { text-align: center; padding: 12px 0; }
+  .pdone .big { font-size: 44px; }
 </style>
 </head>
 <body>
@@ -252,15 +309,17 @@
 <div class="bar">
   <div class="bar-in">
     <a class="logo" href="#">kemp<span>.</span></a>
-    <span class="bar-note">diet &amp; recovery planner</span>
+    <nav class="nav"><a href="#" id="nav-plan" class="on">diet &amp; recovery planner</a><a href="#products" id="nav-prod">products</a></nav>
   </div>
 </div>
 
 <div class="wrap">
+<div id="view-plan">
 
   <section class="hero">
     <h1>Food that fits<br>your condition.</h1>
     <p>kemp plans gentle, practical meals for rare and clinical diets — from keto and gluten-free to chemo care and recovery.</p>
+    <p class="fox-line">And Kemp the fox is here to keep you company. &#129418;</p>
   </section>
 
   <div class="pills" id="pills"></div>
@@ -342,6 +401,36 @@
       <li>Protein spread across the day (roughly 20-30 g per meal) supports muscle repair better than one big serving at dinner.</li>
     </ul>
   </section>
+
+</div>
+<div id="view-prod" hidden>
+  <section class="prod">
+    <div class="prod-media">
+      <div class="car" id="car">
+        <div class="slide s3d" id="s3d"><canvas id="jar3d"></canvas><div class="shint">Drag to spin</div></div>
+      </div>
+    </div>
+    <div class="prod-info">
+      <div class="kick">kemp. products</div>
+      <h1>Moringa &amp; Nuts<br>Protein Powder</h1>
+      <div class="sub">Made with love in Bangkok.</div>
+      <p>Let's be honest: protein is the quiet hero of your body. It repairs muscle, rebuilds skin and keeps you feeling full. Skip it, and your body starts negotiating like a tired toddler at bedtime.</p>
+      <p>That's where this jar comes in. We blend moringa, the leafy "miracle tree" stirred into soups and teas across Asia and Africa for generations, with a nutty powder that is trying very hard to impress you. Scoop, shake, done. No blender, no drama, no chalky flashbacks.</p>
+      <div class="chips"><span>Moringa</span><span>Nuts</span><span>Made in Bangkok</span><span>Stir-in friendly</span></div>
+      <div class="cta"><button class="btn" id="pre-open">Pre-order yours</button><span class="cta-note">Got allergies? Tell us in the form.</span></div>
+      <div class="why">
+        <h2>Why protein, really?</h2>
+        <ul>
+          <li>Your body doesn't keep a big protein stash, so little and often works best.</li>
+          <li>It tends to keep you fuller for longer, which means fewer 4 p.m. fridge raids.</li>
+          <li>Recovery after a workout, surgery or a rough week all run on it.</li>
+          <li>Stir it into oats, yogurt or a smoothie. Kemp the fox recommends doing it dramatically.</li>
+        </ul>
+      </div>
+      <p class="fine">Contains nuts. Not suitable for anyone with a nut allergy. Not medical advice: if you are in treatment, recovering from surgery, or have kidney or liver conditions, check with your care team before adding supplements.</p>
+    </div>
+  </section>
+</div>
 
   <footer>
     <span>educational tool — not medical advice. always follow your care team.</span>
@@ -590,6 +679,192 @@ render(false);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<dialog id="pre" aria-labelledby="pre-t">
+  <div id="pre-formwrap">
+    <h2 id="pre-t">Pre-order: Moringa &amp; Nuts Protein Powder</h2>
+    <p class="psub">Leave your details and tell us about any allergies. We will curate the product for you, and contact you to confirm your pre-order.</p>
+    <form id="pre-form">
+      <label class="fl" for="pf-name">Name</label>
+      <input class="inp" id="pf-name" name="name" autocomplete="name" required>
+      <label class="fl" for="pf-email">Email</label>
+      <input class="inp" id="pf-email" name="email" type="email" autocomplete="email" required>
+      <label class="fl" for="pf-phone">Phone number</label>
+      <input class="inp" id="pf-phone" name="phone" type="tel" autocomplete="tel" minlength="6" required>
+      <span class="fl">Allergies or sensitivities <small>(tick any that apply)</small></span>
+      <div class="achips" id="pf-al">
+        <label class="ach"><input type="checkbox" value="peanuts"><span>Peanuts</span></label>
+        <label class="ach"><input type="checkbox" value="tree nuts"><span>Tree nuts</span></label>
+        <label class="ach"><input type="checkbox" value="soy"><span>Soy</span></label>
+        <label class="ach"><input type="checkbox" value="dairy"><span>Dairy</span></label>
+        <label class="ach"><input type="checkbox" value="gluten"><span>Gluten</span></label>
+        <label class="ach"><input type="checkbox" value="sesame"><span>Sesame</span></label>
+      </div>
+      <div class="nutwarn" id="nutwarn" hidden>Heads up: this product contains nuts, so it may not be suitable for you.</div>
+      <label class="fl" for="pf-note">Note about your allergies <small>(optional)</small></label>
+      <textarea class="inp" id="pf-note" name="note" rows="3" placeholder="e.g. severe cashew allergy, or please tell me which nuts are in the blend"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" id="pf-ok" required><span>I agree that kemp may use these details, including my allergy information, only to contact me about this pre-order.</span></label>
+      <div class="perr" id="pre-err" hidden></div>
+      <div class="pbtns"><button class="btn" type="submit" id="pf-send">Send pre-order</button><button class="btn ghost" type="button" id="pf-cancel">Cancel</button></div>
+    </form>
+  </div>
+  <div class="pdone" id="pre-done" hidden>
+    <div class="big">&#129418;</div>
+    <h2 id="pd-h">Thank you!</h2>
+    <p class="psub" id="pd-p"></p>
+    <div class="pbtns" style="justify-content:center"><button class="btn" id="pd-close">Close</button></div>
+  </div>
+</dialog>
+<script>
+(function () {
+  const q = id => document.getElementById(id);
+  let T = null, on = false, rot = -0.5, drag = false, lx = 0;
+  function loadThree(cb) {
+    if (window.THREE) return cb();
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = cb;
+    sc.onerror = () => { q('s3d').innerHTML = '<div class="shint" style="top:45%;bottom:auto">The 3D view could not load. Please refresh the page.</div>'; };
+    document.head.appendChild(sc);
+  }
+  function labelTex() {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1000;
+    const g = c.getContext('2d'), F = 'Lora, Georgia, serif', J = () => (Math.random() - 0.5) * 14;
+    const x0 = 22, x1 = 1058, y0 = 26, y1 = 974;
+    g.beginPath(); g.moveTo(x0, y0);
+    for (let x = x0; x <= x1; x += 16) g.lineTo(x, y0 + J() * 0.8);
+    for (let y = y0; y <= y1; y += 16) g.lineTo(x1 + J() * 0.6, y);
+    for (let x = x1; x >= x0; x -= 16) g.lineTo(x, y1 + J() * 0.8);
+    for (let y = y1; y >= y0; y -= 16) g.lineTo(x0 + J() * 0.6, y);
+    g.closePath(); g.fillStyle = '#f2ecdc'; g.fill(); g.save(); g.clip();
+    for (let i = 0; i < 4500; i++) { g.fillStyle = 'rgba(110,90,55,' + Math.random() * 0.07 + ')'; g.fillRect(Math.random() * 1080, Math.random() * 1000, 1 + Math.random() * 3, 1 + Math.random() * 2); }
+    g.restore();
+    g.fillStyle = '#2b4f33'; g.font = '600 235px ' + F; g.fillText('kemp.', 78, 300);
+    g.fillStyle = '#26261f'; g.font = '500 74px ' + F; g.fillText('Moringa & Nuts', 78, 520); g.fillText('Protein Powder', 78, 608);
+    g.font = '500 40px ' + F; g.fillText('Made with love in Bangkok', 78, 905);
+    g.strokeStyle = '#587a44'; g.lineWidth = 6; g.beginPath(); g.moveTo(870, 770); g.quadraticCurveTo(858, 560, 884, 370); g.stroke();
+    g.fillStyle = '#6a8f50';
+    for (let i = 0; i < 8; i++) { const y = 390 + i * 46, x = 880 - i * 0.6; [-0.5, Math.PI + 0.5].forEach(a => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(32, 0, 34, 12, 0, 0, 7); g.fill(); g.restore(); }); }
+    g.fillStyle = '#c8b684'; [[800, 850], [842, 872], [892, 852], [940, 870], [770, 880]].forEach(n => { g.beginPath(); g.ellipse(n[0], n[1], 22, 17, 0.4, 0, 7); g.fill(); });
+    g.fillStyle = '#e0702f'; g.beginPath(); g.ellipse(932, 792, 40, 30, 0, 0, 7); g.fill();
+    g.beginPath(); g.arc(912, 746, 24, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(893, 734); g.lineTo(895, 700); g.lineTo(910, 725); g.fill();
+    g.beginPath(); g.moveTo(928, 727); g.lineTo(938, 700); g.lineTo(940, 737); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(896, 753); g.lineTo(912, 771); g.lineTo(928, 753); g.lineTo(912, 759); g.fill();
+    g.fillStyle = '#222'; g.beginPath(); g.arc(904, 745, 2.6, 0, 7); g.arc(921, 745, 2.6, 0, 7); g.fill();
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+  }
+  function initJar() {
+    if (T) return;
+    const cv = q('jar3d'), box = q('s3d');
+    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    cam.position.set(0, 0.5, 8.8); cam.lookAt(0, 0, 0);
+    sc.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const d = new THREE.DirectionalLight(0xffffff, 0.9); d.position.set(3, 4, 5); sc.add(d);
+    const w = new THREE.PointLight(0xffe2b0, 0.5); w.position.set(-4, 2, 3); sc.add(w);
+    const rim = new THREE.PointLight(0xffffff, 0.6); rim.position.set(0, 3, -5); sc.add(rim);
+    const face = b => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#6a7276'); gr.addColorStop(1, '#1c1f21'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); g.fillStyle = '#fff'; b.forEach(x => g.fillRect(x[0], x[1], x[2], x[3])); return c; };
+    const env = new THREE.CubeTexture([face([[40,6,30,116]]), face([[58,6,30,116]]), face([[32,32,64,64]]), face([]), face([[14,6,40,116],[74,6,36,116]]), face([[44,10,40,100]])]); env.needsUpdate = true;
+    const gc = document.createElement('canvas'); gc.width = 8; gc.height = 256; const gg = gc.getContext('2d');
+    const gl = gg.createLinearGradient(0, 256, 0, 0); gl.addColorStop(0, '#8e8832'); gl.addColorStop(0.55, '#6c6927'); gl.addColorStop(1, '#4a4720'); gg.fillStyle = gl; gg.fillRect(0, 0, 8, 256);
+    const glass = new THREE.MeshPhongMaterial({ map: new THREE.CanvasTexture(gc), specular: 0xe8edc0, shininess: 70, envMap: env, reflectivity: 0.38, combine: THREE.MixOperation, side: THREE.DoubleSide });
+    const kc = document.createElement('canvas'); kc.width = 8; kc.height = 8; const kg = kc.getContext('2d'); const kl = kg.createLinearGradient(0, 0, 8, 0); kl.addColorStop(0, '#000'); kl.addColorStop(1, '#fff'); kg.fillStyle = kl; kg.fillRect(0, 0, 8, 8);
+    const knurl = new THREE.CanvasTexture(kc); knurl.wrapS = knurl.wrapT = THREE.RepeatWrapping; knurl.repeat.set(72, 1);
+    const goldOpts = { color: 0xc9a43e, specular: 0xfff0b0, shininess: 100, envMap: env, reflectivity: 0.55, combine: THREE.MixOperation };
+    const gold = new THREE.MeshPhongMaterial(goldOpts);
+    const goldK = new THREE.MeshPhongMaterial(Object.assign({ bumpMap: knurl, bumpScale: 1.2 }, goldOpts));
+    const jar = new THREE.Group();
+    const prof = [[0,0],[0.8,0],[0.93,0.03],[0.99,0.12],[1,0.3],[1,2.55],[0.98,2.75],[0.9,2.88],[0.85,2.96],[0.85,3.06]].map(p => new THREE.Vector2(p[0], p[1]));
+    jar.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), glass));
+    const bead = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.03, 10, 96), glass); bead.rotation.x = Math.PI / 2; bead.position.y = 2.93; jar.add(bead);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.12, 64), new THREE.MeshPhongMaterial({ color: 0x1f1e18, shininess: 20 })); band.position.y = 3.02; jar.add(band);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.93, 0.93, 0.5, 96, 1, true), goldK); lid.position.y = 3.31; jar.add(lid);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.03, 96), gold); top.position.y = 3.54; jar.add(top);
+    [[3.07, 0.93, 0.028], [3.55, 0.9, 0.04]].forEach(v => { const t = new THREE.Mesh(new THREE.TorusGeometry(v[1], v[2], 10, 96), gold); t.rotation.x = Math.PI / 2; t.position.y = v[0]; jar.add(t); });
+    const len = 2.3;
+    const lab = new THREE.Mesh(new THREE.CylinderGeometry(1.012, 1.012, 2.1, 96, 1, true, -len / 2, len), new THREE.MeshPhongMaterial({ map: labelTex(), transparent: true, alphaTest: 0.08, shininess: 6 }));
+    lab.position.y = 1.45; jar.add(lab);
+    jar.position.y = -1.78; sc.add(jar);
+    const sh = document.createElement('canvas'); sh.width = sh.height = 128; const sg = sh.getContext('2d');
+    const gr = sg.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.7, 48), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.79; sc.add(shadow);
+    T = { r, sc, cam, jar };
+    const size = () => { const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
+    new ResizeObserver(size).observe(box); size();
+    cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+    cv.addEventListener('pointermove', e => { if (drag) { rot += (e.clientX - lx) * 0.012; lx = e.clientX; } });
+    const up = () => { drag = false; cv.style.cursor = 'grab'; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  }
+  function frame(t) {
+    if (!on) return;
+    requestAnimationFrame(frame);
+    if (!drag) rot += 0.006;
+    T.jar.rotation.y = rot;
+    T.jar.position.y = -1.78 + Math.sin(t / 700) * 0.05;
+    T.r.render(T.sc, T.cam);
+  }
+  function route() {
+    const p = location.hash === '#products';
+    q('view-plan').hidden = p; q('view-prod').hidden = !p;
+    q('nav-plan').classList.toggle('on', !p); q('nav-prod').classList.toggle('on', p);
+    document.title = p ? 'kemp — products' : 'kemp — ' + D[cur].n;
+    window.scrollTo(0, 0);
+    if (p) {
+      loadThree(() => {
+        const go = () => { initJar(); if (!on) { on = true; requestAnimationFrame(frame); } };
+        (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('600 100px Lora'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
+      });
+    } else on = false;
+  }
+  // PRE-ORDER SETTINGS: paste your Google Apps Script web app URL as sheet,
+  // or a Formspree URL (https://formspree.io/f/xxxx) as endpoint,
+  // or put your email below to open the customer's email app instead.
+  const PREORDER = { sheet: 'https://script.google.com/macros/s/AKfycbwYbnyjOioIYTORp8AHva2XYQhL1vcBSPJhaRnf-_Fe4xPTKTmr3sZ0lwC6PFIuxk7mzw/exec', endpoint: '', email: '' };
+  const dlg = q('pre'), pform = q('pre-form'), perr = q('pre-err');
+  const showErr = m => { perr.textContent = m; perr.hidden = !m; };
+  q('pre-open').onclick = () => { pform.reset(); showErr(''); q('nutwarn').hidden = true; q('pre-formwrap').hidden = false; q('pre-done').hidden = true; dlg.showModal(); };
+  const closeDlg = () => dlg.close();
+  q('pf-cancel').onclick = closeDlg; q('pd-close').onclick = closeDlg;
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+  q('pf-al').addEventListener('change', () => { q('nutwarn').hidden = !q('pf-al').querySelector('input[value="peanuts"]:checked, input[value="tree nuts"]:checked'); });
+  const thanks = (name, msg) => { q('pre-formwrap').hidden = true; q('pre-done').hidden = false; q('pd-h').textContent = 'Thank you, ' + name + '!'; q('pd-p').textContent = msg; };
+  pform.addEventListener('submit', async e => {
+    e.preventDefault(); showErr('');
+    const f = new FormData(pform);
+    if (f.get('website')) return;
+    const al = [...q('pf-al').querySelectorAll('input:checked')].map(i => i.value);
+    const d = { product: 'kemp. Moringa & Nuts Protein Powder', name: f.get('name').trim(), email: f.get('email').trim(), phone: f.get('phone').trim(), allergies: al.join(', ') || 'none ticked', note: f.get('note').trim() };
+    if (PREORDER.sheet) {
+      q('pf-send').disabled = true;
+      try {
+        await fetch(PREORDER.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+        thanks(d.name, 'We have your pre-order request and will contact you soon. We will read your allergy details carefully.');
+      } catch (x) { showErr('Something went wrong sending your pre-order. Please check your connection and try again.'); }
+      q('pf-send').disabled = false;
+    } else if (PREORDER.endpoint) {
+      q('pf-send').disabled = true;
+      try {
+        const r = await fetch(PREORDER.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw new Error('bad');
+        thanks(d.name, 'We have your pre-order request and will contact you soon. We will read your allergy details carefully.');
+      } catch (x) { showErr('Something went wrong sending your pre-order. Please try again in a moment.'); }
+      q('pf-send').disabled = false;
+    } else if (PREORDER.email) {
+      const body = 'Product: ' + d.product + '\nName: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nAllergies: ' + d.allergies + '\nNote: ' + d.note;
+      location.href = 'mailto:' + PREORDER.email + '?subject=' + encodeURIComponent('Pre-order: ' + d.product) + '&body=' + encodeURIComponent(body);
+      thanks(d.name, 'Your email app should open with your pre-order. Please press send to complete it.');
+    } else {
+      showErr('Pre-orders are not open just yet. Please check back soon.');
+    }
+  });
+  addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
