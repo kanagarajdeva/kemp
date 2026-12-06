@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <!--
   kemp - Diet & Recovery Recipe Planner
-  Copyright (c) 2026 kemp
-  Released under the MIT License - free to use, copy, modify and publish.
+  Copyright (c) 2026 kemp. All rights reserved.
+  Free for personal use on the official site. You may not copy, redistribute,
+  resell, republish or present this code, design or content as your own
+  without written permission from the author.
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link%20rel="icon"%20type="image/svg+xml"%20href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Cpath%20d=%27M5%206%20L24%2020%20H40%20L59%206%20L57%2034%20Q50%2058%2032%2061%20Q14%2058%207%2034%20Z%27%20fill=%27%23e0702f%27/%3E%3Cpath%20d=%27M7%2034%20Q20%2040%2032%2061%20Q14%2058%207%2034Z%20M57%2034%20Q44%2040%2032%2061%20Q50%2058%2057%2034Z%27%20fill=%27%23fff%27/%3E%3Cpath%20d=%27M9%2013%20L20%2022%20L11%2029Z%20M55%2013%20L44%2022%20L53%2029Z%27%20fill=%27%233b2216%27/%3E%3Ccircle%20cx=%2723%27%20cy=%2734%27%20r=%273.2%27%20fill=%27%231b1b1b%27/%3E%3Ccircle%20cx=%2741%27%20cy=%2734%27%20r=%273.2%27%20fill=%27%231b1b1b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2755%27%20r=%273.6%27%20fill=%27%231b1b1b%27/%3E%3C/svg%3E">
+<meta name="author" content="kemp">
+<meta name="copyright" content="© 2026 kemp. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>kemp — diet &amp; recovery planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,9 +210,44 @@
   .btn.sm { padding: 9px 18px; font-size: 13.5px; }
   .dn { color: var(--green); font-weight: 600; }
   @media (min-width: 1400px) { .lab .grid { grid-template-columns: repeat(4, 1fr); } .more { grid-template-columns: repeat(5, 1fr); } }
+
+  #pet { position: fixed; left: 0; top: 0; z-index: 40; width: 96px; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  #pet svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #pet .pt { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 500; color: var(--text-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  #pet:hover .pt, #pet.hint .pt, #pet.rest .pt { opacity: 1; }
+  #pet .leg { transform-box: fill-box; transform-origin: 50% 0; animation: legs .4s ease-in-out infinite alternate; }
+  #pet .leg.b { animation-delay: -.4s; animation-direction: alternate-reverse; }
+  #pet .tail { transform-box: fill-box; transform-origin: 90% 80%; animation: wag .5s ease-in-out infinite alternate; }
+  #pet.idle .leg, #pet.rest .leg { animation: none; }
+  #pet.rest svg g.body { transform: translateY(8px); }
+  #pet.rest .tail { animation-duration: 2s; }
+  @keyframes legs { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
+  @keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+  @media (prefers-reduced-motion: reduce) { #pet .leg, #pet .tail { animation: none; } }
 </style>
 </head>
 <body>
+<div id="pet" class="hint" title="Click to rest" role="button" aria-label="Fox mascot. Click to make it rest.">
+  <span class="pt" id="pt">Click to rest!</span>
+  <svg id="petsvg" viewBox="0 0 124 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="body">
+      <rect class="leg b" x="36" y="48" width="8" height="24" rx="4" fill="#3b2216"/>
+      <rect class="leg" x="84" y="48" width="8" height="24" rx="4" fill="#3b2216"/>
+      <g class="tail"><path d="M26 42 Q0 44 2 16 Q8 4 16 12 Q22 28 36 36 Z" fill="#d9622b"/><path d="M2 16 Q4 7 10 7 Q15 8 16 12 Q9 11 2 16Z" fill="#fff"/></g>
+      <ellipse cx="55" cy="44" rx="34" ry="18" fill="#e0702f"/>
+      <ellipse cx="60" cy="55" rx="24" ry="7" fill="#f6e7d3"/>
+      <rect class="leg" x="28" y="48" width="8" height="24" rx="4" fill="#4d2c1b"/>
+      <rect class="leg b" x="76" y="48" width="8" height="24" rx="4" fill="#4d2c1b"/>
+      <polygon points="92,19 103,2 107,24" fill="#c9561f"/>
+      <circle cx="92" cy="33" r="15" fill="#e0702f"/>
+      <polygon points="79,25 81,1 97,19" fill="#e0702f"/>
+      <polygon points="83,21 83,8 91,17" fill="#3b2216"/>
+      <ellipse cx="107" cy="40" rx="13" ry="6" fill="#f6e7d3"/>
+      <circle cx="119" cy="38.5" r="2.6" fill="#1b1b1b"/>
+      <circle cx="97" cy="31" r="2" fill="#111"/>
+    </g>
+  </svg>
+</div>
 
 <div class="bar">
   <div class="bar-in">
@@ -305,7 +345,7 @@
 
   <footer>
     <span>educational tool — not medical advice. always follow your care team.</span>
-    <span>© 2026 kemp · MIT license</span>
+    <span>© 2026 kemp · all rights reserved · personal use only, no copying or resale</span>
   </footer>
 
 </div>
@@ -519,6 +559,38 @@ function refreshTools() { $('lc-diet').textContent = D[cur].n; $('lc-out').textC
 const _r = render; render = function (a) { _r(a); refreshTools(); };
 drawLog();
 render(false);
+</script>
+<script>
+(function () {
+  const pet = document.getElementById('pet'), svg = document.getElementById('petsvg'), pt = document.getElementById('pt');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 40, y = innerHeight - 120, tx = x, ty = y, face = 1, wait = 0, rest = reduce, last = performance.now();
+  if (rest) pet.classList.add('rest');
+  const newTarget = () => { tx = Math.random() * Math.max(10, innerWidth - 110); ty = innerHeight * 0.25 + Math.random() * Math.max(10, innerHeight * 0.75 - 100); };
+  pet.onclick = () => {
+    rest = !rest; pet.classList.toggle('rest', rest);
+    pt.textContent = rest ? 'zzz... click to wake' : 'Click to rest!';
+    pet.classList.remove('hint');
+  };
+  setTimeout(() => { if (!rest) pet.classList.remove('hint'); }, 6000);
+  newTarget();
+  function tick(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!rest) {
+      if (wait > 0) { wait -= dt; pet.classList.add('idle'); }
+      else {
+        const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
+        if (d < 6) { wait = 0.6 + Math.random() * 2.2; newTarget(); }
+        else { const v = 160 * dt; x += dx / d * v; y += dy / d * v; if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1; pet.classList.remove('idle'); }
+      }
+    }
+    x = Math.min(x, innerWidth - 100); y = Math.min(y, innerHeight - 80);
+    pet.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    svg.style.transform = 'scaleX(' + face + ')';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
