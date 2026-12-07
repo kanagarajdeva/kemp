@@ -281,6 +281,25 @@
   .hp { position: absolute; left: -9999px; }
   .pdone { text-align: center; padding: 12px 0; }
   .pdone .big { font-size: 44px; }
+
+  #pet .pt { top: auto; bottom: 100%; margin-bottom: 6px; white-space: normal; width: max-content; max-width: 230px; text-align: center; border-radius: 14px; padding: 6px 12px; line-height: 1.4; }
+  #pet.hop g.body { animation: hop .45s ease-in-out infinite alternate; }
+  @keyframes hop { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+  .kfox .pills { margin: 0 0 4px; }
+  .kfox .tout b { display: inline; }
+  .kfox .note { background: var(--green-bg); border-radius: 12px; padding: 12px 14px; margin-top: 12px; color: var(--text); }
+  .kfox .note.warn { background: var(--amber-bg); }
+  .kfox .tl { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+
+  .kfox .grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 800px) { .kfox .grid { grid-template-columns: 1fr; } }
+  .rblock { border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px; margin-top: 10px; background: var(--bg); }
+  .rblock .rh { font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .gt { color: var(--green); } .gs { color: var(--red); } .gk { color: var(--amber); }
+  .fld { flex: 1; min-width: 130px; }
+  .fld .fl { margin-top: 0; }
+  .bd-cat { margin-top: 10px; font-size: 14.5px; color: var(--text-2); line-height: 1.6; }
+  .bd-cat b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -346,6 +365,42 @@
     </div>
   </div>
 
+  <section class="lab kfox">
+    <h3>Today with Kemp &#129418;</h3>
+    <p>Check in with Kemp the fox for symptom help and a tuned week, or design a whole diet around your budget and country.</p>
+    <div class="grid">
+      <div class="panel">
+        <h2>Daily check-in &amp; symptom rescue</h2>
+        <span class="fl" style="margin-top:0">How are you feeling?</span><div class="pills" id="ck-mood"></div>
+        <span class="fl">Any symptoms? <small>(pick any, tips appear below)</small></span><div class="pills" id="ck-sy"></div>
+        <span class="fl">How does food taste today?</span><div class="pills" id="ck-taste"></div>
+        <div id="ck-rescue"></div>
+        <div class="row"><button class="btn sm" id="ck-go">Check in with Kemp</button><button class="btn sm ghost" id="ck-week">Plan my week with Kemp</button><button class="btn sm ghost" id="ck-clr">Clear history</button></div>
+        <div class="tout" id="ck-out"></div>
+        <div id="ck-plan" style="margin-top:14px"></div>
+        <div class="rwarn">Saved on this device only. Kemp is not a doctor: call your care team if a symptom is severe, lasts more than a day or two, or stops you eating or drinking.</div>
+      </div>
+      <div class="panel">
+        <h2>Budget diet designer</h2>
+        <div class="row" style="margin-top:0">
+          <div class="fld"><label class="fl" for="bd-ctry">Country</label><select class="inp" id="bd-ctry"></select></div>
+          <div class="fld"><label class="fl" for="bd-cur">Currency</label><select class="inp" id="bd-cur"></select></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label class="fl" for="bd-amt">Budget</label><input class="inp" id="bd-amt" type="number" min="1" placeholder="Amount"></div>
+          <div class="fld"><label class="fl" for="bd-per">For</label><select class="inp" id="bd-per"><option value="week">1 week</option><option value="month">1 month</option></select></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label class="fl" for="bd-diet">Diet</label><select class="inp" id="bd-diet"></select></div>
+          <div class="fld"><label class="fl" for="bd-eat">Eating</label><select class="inp" id="bd-eat"><option value="all">Everything (meat, fish, eggs)</option><option value="veg">Vegetarian (eggs ok)</option></select></div>
+        </div>
+        <div class="row"><button class="btn sm" id="bd-go">Design my diet</button></div>
+        <div class="tout" id="bd-out"></div>
+        <div class="rwarn">Prices are rough estimates of typical local food costs and exchange rates, not shop prices. Not medical advice.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="lab">
     <h3>kemp lab</h3>
     <p>Four small tools that follow whichever diet you picked above: <span class="dn" id="lc-diet"></span>.</p>
@@ -379,14 +434,6 @@
         <div class="row"><button class="btn sm ghost" id="jr-clr">Clear diary</button></div>
       </div>
     </div>
-  </section>
-
-  <section class="rescue panel">
-    <h3>Symptom rescue</h3>
-    <p>Not sure what to eat because of how you feel today? Pick a symptom for quick swaps. It works with any diet above.</p>
-    <div class="pills" id="sympills"></div>
-    <div class="rcols" id="rcols"></div>
-    <div class="rwarn">Call your care team if a symptom is severe, lasts more than a day or two, or stops you eating or drinking.</div>
   </section>
 
   <section class="gen panel">
@@ -574,18 +621,6 @@ const SY = {
   "constipation": ["Fluids first, then gradual fibre: oats, prunes, pears, chia, cooked vegetables. A warm drink in the morning can help.","Adding lots of fibre without enough water, which can make it worse.","Gentle movement like a short walk helps your gut. Ask your team about a laxative if nothing works."],
   "diarrhea": ["Small meals of bananas, rice, applesauce, toast, potatoes; oral rehydration drinks; clear broths.","Greasy food, lots of sugar, sugar alcohols (in 'sugar-free' gum and sweets), caffeine and alcohol.","Dehydration is the main risk, so keep sipping fluids. Contact your team if it lasts over 24-48 hours or you feel dizzy."]
 };
-const syp = document.getElementById('sympills'), rc = document.getElementById('rcols');
-function showSy(k) {
-  [...syp.children].forEach(b => b.classList.toggle('on', b.textContent === k));
-  const v = SY[k];
-  rc.innerHTML = '<div class="rcol t"><b>Try</b>' + v[0] + '</div><div class="rcol s"><b>Skip</b>' + v[1] + '</div><div class="rcol k"><b>Trick</b>' + v[2] + '</div>';
-}
-Object.keys(SY).forEach(k => {
-  const b = document.createElement('button');
-  b.className = 'pill'; b.textContent = k; b.onclick = () => showSy(k);
-  syp.appendChild(b);
-});
-showSy('nausea');
 const $ = id => document.getElementById(id);
 const LC = {
   keto: ["sugar","syrup","dextrose","maltose","maltodextrin","fructose","glucose","honey","molasses","flour","starch","wheat","rice","corn","oat","potato"],
@@ -646,6 +681,177 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
 $('jr-clr').onclick = () => { log = []; try { localStorage.removeItem('kemp_log'); } catch (e) {} drawLog(); };
 function refreshTools() { $('lc-diet').textContent = D[cur].n; $('lc-out').textContent = ''; $('pl-msg').textContent = ''; buildPlan(); }
 const _r = render; render = function (a) { _r(a); refreshTools(); };
+const MOODS = [['great', '\u{1F60A} great'], ['ok', '\u{1F610} okay'], ['rough', '\u{1F623} rough']];
+const TASTES = [['normal', 'normal'], ['bland', 'bland'], ['too sweet', 'too sweet'], ['too salty', 'too salty'], ['bitter', 'bitter / off']];
+const TTIP = {
+  metallic: "Use plastic cutlery, keep food cold or room-temperature, and pick eggs, chicken, dairy or beans over red meat.",
+  bland: "Wake food up with herbs, garlic, a squeeze of lemon (if no mouth sores) or a drizzle of olive oil.",
+  "too sweet": "Dilute juices and smoothies, add a pinch of salt or lemon, and lean on savoury foods like broth or eggs.",
+  "too salty": "Rinse canned foods, cook fresh when you can, and season with herbs or lemon instead of salt.",
+  bitter: "Try cold, mild foods in small portions, and sip water or suck a mint between bites."
+};
+const TR = {
+  metallic: { p: /egg|chicken|yogurt|bean|lentil|cold/, a: /steak|beef|red meat/ },
+  bland: { p: /lemon|herb|garlic|olive|tahini|salsa/, a: /^$/ },
+  "too sweet": { p: /soup|egg|salad|rice|broth|chicken/, a: /maple|banana|parfait|smoothie|peach|orange|berr/ },
+  "too salty": { p: /oat|fruit|yogurt|rice|egg/, a: /cheese|olive|soup|tamari|bacon/ },
+  bitter: { p: /cold|rice|yogurt|banana|potato|egg/, a: /broccoli|spinach|greens|coffee/ }
+};
+const SR = {
+  "metallic taste": { p: /egg|chicken|yogurt|bean|lentil|cold/, a: /steak|beef|red meat/ },
+  nausea: { p: /toast|rice|banana|yogurt|soup|cold|ginger|congee|oat|potato/, a: /fried|spic|garlic/ },
+  "mouth sores": { p: /soup|mash|yogurt|smoothie|puree|scrambled|oat|congee|soft/, a: /nut|almond|walnut|crouton|toast|orange|citrus|tomato|spic|cracker|crisp/ },
+  "no appetite": { p: /smoothie|yogurt|soup|shake|butter|egg|oat|parfait/, a: /^$/ },
+  "dry mouth": { p: /soup|stew|smoothie|yogurt|sauce|broth|congee|puree|mash/, a: /cracker|toast|chip|crisp/ },
+  constipation: { p: /oat|lentil|bean|chickpea|berr|chia|pear|prune|vegetable|whole-grain|barley/, a: /^$/ },
+  diarrhea: { p: /banana|rice|potato|toast|apple|chicken|oat|carrot|congee/, a: /fried|spic|nut|almond|cheese|salad|raw/ }
+};
+const EASY = /soup|smooth|mash|yogurt|rice|toast|porridge|oat|congee|broth|egg/;
+let ck = [];
+try { ck = JSON.parse(localStorage.getItem('kemp_checkins') || '[]'); } catch (e) {}
+const ckSave = () => { try { localStorage.setItem('kemp_checkins', JSON.stringify(ck)); } catch (e) {} };
+let selMood = '', selTaste = '', selSy = [];
+function chipRow(id, items, onPick) {
+  items.forEach(it => { const b = document.createElement('button'); b.className = 'pill'; b.type = 'button'; b.textContent = it[1]; b.dataset.k = it[0]; b.onclick = () => onPick(it[0], b); $(id).appendChild(b); });
+}
+const only = (id, k, b) => { [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); return k; };
+chipRow('ck-mood', MOODS, (k, b) => { selMood = only('ck-mood', k, b); });
+chipRow('ck-taste', TASTES, (k, b) => { selTaste = only('ck-taste', k, b); renderRescue(); });
+function renderRescue() {
+  let h = selSy.map(k => '<div class="rblock"><div class="rh">' + k + '</div><div class="tl"><b class="gt">Try</b> ' + SY[k][0] + '</div><div class="tl"><b class="gs">Skip</b> ' + SY[k][1] + '</div><div class="tl"><b class="gk">Trick</b> ' + SY[k][2] + '</div></div>').join('');
+  if (selTaste && selTaste !== 'normal') h += '<div class="rblock"><div class="rh">' + selTaste + ' taste</div><div class="tl">' + TTIP[selTaste] + '</div></div>';
+  $('ck-rescue').innerHTML = h;
+}
+chipRow('ck-sy', Object.keys(SY).map(k => [k, k]), (k, b) => { b.classList.toggle('on'); selSy = [...$('ck-sy').children].filter(x => x.classList.contains('on')).map(x => x.dataset.k); renderRescue(); });
+function patterns() {
+  const L = ck.slice(-7), out = [], n = L.length, cnt = {};
+  L.forEach(e => { if (e.taste && e.taste !== 'normal') cnt['t:' + e.taste] = (cnt['t:' + e.taste] || 0) + 1; (e.sy || []).forEach(x => cnt['s:' + x] = (cnt['s:' + x] || 0) + 1); });
+  Object.keys(cnt).forEach(k => { if (cnt[k] >= 2) { const t = k.slice(2); out.push(k[0] === 't' ? '<b>' + t + '</b> taste showed up in ' + cnt[k] + ' of your last ' + n + ' check-ins. Kemp is leaning your plans away from the usual culprits. ' + TTIP[t] : '<b>' + t + '</b> showed up in ' + cnt[k] + ' of your last ' + n + ' check-ins, so your weekly plan will favour foods that help.'); } });
+  return out;
+}
+function streakWarn() { const l = ck.slice(-3); return l.length === 3 && l.every(e => e.mood === 'rough'); }
+function showOut(msg) {
+  let h = msg ? '<div class="note">' + msg + '</div>' : '';
+  const pt = patterns(); if (pt.length) h += '<div class="note"><b>Kemp noticed:</b><div class="tl">' + pt.join('</div><div class="tl">') + '</div></div>';
+  if (streakWarn()) h += '<div class="note warn">Three rough days in a row. Please let your care team know how you are feeling.</div>';
+  $('ck-out').innerHTML = h;
+}
+$('ck-go').onclick = () => {
+  if (!selMood) { $('ck-out').innerHTML = '<div class="note warn">Pick how you are feeling first.</div>'; return; }
+  ck.push({ t: Date.now(), mood: selMood, sy: selSy.slice(), taste: selTaste || 'normal' }); ck = ck.slice(-60); ckSave();
+  const tips = '';
+  const m = { great: ['Yay, a great day! Let us eat something delicious. \u{1F98A}', 'great'], ok: ['A steady day. Small, regular meals will keep you going.', 'ok'], rough: ['Rough day. I will sit with you. Small, easy foods and sips of water.', 'rough'] }[selMood];
+  if (window.kempFox) window.kempFox.mood(m[1], m[0]);
+  showOut('<b>Kemp says:</b> ' + m[0] + tips);
+};
+function weekPlan() {
+  const rules = [], last = ck.slice(-5), tags = [];
+  const addTaste = new Set(), addSy = new Set();
+  last.forEach(e => { if (e.taste && e.taste !== 'normal') addTaste.add(e.taste); (e.sy || []).forEach(x => addSy.add(x)); });
+  addTaste.forEach(t => { rules.push(TR[t]); tags.push(t + ' taste'); }); addSy.forEach(x => { rules.push(SR[x]); tags.push(x); });
+  const roughNow = last.length && last[last.length - 1].mood === 'rough';
+  const sc = t => { t = t.toLowerCase(); let v = 0; rules.forEach(r => { if (r.p.test(t)) v++; if (r.a.test(t)) v -= 2; }); if (roughNow && EASY.test(t)) v++; return v; };
+  const L = ['breakfast', 'lunch', 'snack', 'dinner'], prev = {};
+  const pool = {}; L.forEach(l => pool[l] = D[cur].m.concat(X[cur].m).filter(x => x[0] === l).map(x => x[1]));
+  const pick = l => { const a = pool[l]; if (!a.length) return '-'; const sc2 = a.map(sc), mx = Math.max.apply(null, sc2); let c = a.filter((x, i) => sc2[i] >= mx - 1 && x !== prev[l]); if (!c.length) c = a; const r = c[Math.floor(Math.random() * c.length)]; prev[l] = r; return r; };
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => { const r = { d }; L.forEach(l => r[l] = pick(l)); return r; });
+  const note = tags.length ? 'Tuned to your recent check-ins: ' + tags.join(', ') + (roughNow ? ' and a rough day, so extra gentle.' : '.') : 'No recent symptoms logged, so this is a regular ' + D[cur].n + ' week. Check in to tune it.';
+  $('ck-plan').innerHTML = '<div class="note"><b>Kemp\'s week.</b> ' + note + '</div>' + days.map(r => '<div class="meal"><div class="meal-time">' + r.d + '</div><div class="meal-body"><b>' + r.breakfast + '</b><span>lunch: ' + r.lunch + ' &middot; snack: ' + r.snack + ' &middot; dinner: ' + r.dinner + '</span></div></div>').join('');
+  if (window.kempFox) window.kempFox.mood(roughNow ? 'rough' : 'ok', 'Your week is ready!');
+}
+$('ck-week').onclick = weekPlan;
+$('ck-clr').onclick = () => { ck = []; ckSave(); $('ck-out').innerHTML = ''; $('ck-plan').innerHTML = ''; };
+const C = {
+  us: { n: 'United States', c: 'USD', pi: 60, v: 'spinach,broccoli,carrots,cauliflower,zucchini,bell peppers,green beans,kale,tomatoes', f: 'apples|m,bananas|s,oranges|m,strawberries,avocado,blueberries|$', m: 'eggs,chicken breast,canned tuna|f,turkey,ground beef|r,pork loin|r,salmon|f$', s: 'oats|c,brown rice|c,potatoes|c,white rice|c,corn tortillas|c,whole-wheat bread|gc,pasta|gc,quinoa|c$', p: 'black beans|c,lentils|c,chickpeas|c,tofu,peanut butter|n,almonds|n$', o: 'olive oil,plain yogurt,cheese,butter' },
+  uk: { n: 'United Kingdom', c: 'EUR', pi: 52, v: 'carrots,cabbage,broccoli,cauliflower,leeks,spinach,courgette,peas', f: 'apples|m,bananas|s,pears|m,strawberries,blueberries|$', m: 'eggs,chicken,canned mackerel|f,cod|f,beef mince|r,lamb|r$,salmon|f$', s: 'porridge oats|c,potatoes|c,brown rice|c,wholemeal bread|gc,pasta|gc,barley|gc', p: 'lentils|c,chickpeas|c,baked beans|c,tofu,peanut butter|n', o: 'olive oil,plain yogurt,cheddar,butter' },
+  de: { n: 'Germany', c: 'EUR', pi: 48, v: 'cabbage,carrots,kohlrabi,spinach,broccoli,beetroot,zucchini,leeks', f: 'apples|m,pears|m,plums|m,bananas|s,berries|$', m: 'eggs,chicken,pork|r,herring|f,trout|f,beef|r$', s: 'oats|c,potatoes|c,buckwheat|c,rice|c,rye bread|gc,spelt bread|gc', p: 'lentils|c,white beans|c,tofu,walnuts|n,sunflower seeds|n', o: 'quark,yogurt,rapeseed oil,cheese' },
+  fr: { n: 'France', c: 'EUR', pi: 50, v: 'green beans,leeks,courgette,carrots,spinach,tomatoes,aubergine,cauliflower', f: 'apples|m,pears|m,peaches|m,grapes|s,strawberries', m: 'eggs,chicken,sardines|f,pork|r,beef|r,salmon|f$', s: 'oats|c,potatoes|c,rice|c,baguette|gc,pasta|gc', p: 'green lentils|c,white beans|c,chickpeas|c,walnuts|n', o: 'olive oil,yogurt,cheese,butter' },
+  in: { n: 'India', c: 'INR', pi: 16, v: 'spinach (palak),cauliflower,okra,bottle gourd,tomatoes,cabbage,carrots,eggplant,green peas', f: 'bananas|s,guava,papaya,apples|m,oranges|m,pomegranate|m,mango|s', m: 'eggs,chicken,fish (rohu),mutton|r$', s: 'brown rice|c,millet (jowar or bajra)|c,oats|c,poha|c,whole-wheat roti|gc,white rice|c', p: 'dal (lentils)|c,chickpeas (chana)|c,rajma|c,soya chunks,paneer,peanuts|n', o: 'curd,milk,ghee,mustard oil' },
+  th: { n: 'Thailand', c: 'THB', pi: 24, v: 'morning glory,Chinese kale,bok choy,long beans,pumpkin,cucumber,cabbage,eggplant', f: 'bananas|s,papaya,guava,pomelo|m,dragon fruit|m,pineapple|s,mango|s', m: 'eggs,chicken,mackerel|f,tilapia|f,pork|r,shrimp|f$', s: 'brown rice|c,jasmine rice|c,sweet potato|c,rice noodles|c,taro|c', p: 'tofu,mung beans|c,soybeans,peanuts|n', o: 'coconut milk,coconut oil,soy milk' },
+  cn: { n: 'China', c: 'CNY', pi: 24, v: 'bok choy,Chinese cabbage,spinach,broccoli,tomatoes,eggplant,winter melon,lotus root', f: 'apples|m,pears|m,oranges|m,kiwi,watermelon|m,grapes|s', m: 'eggs,chicken,pork|r,fish|f,shrimp|f$,duck|r$', s: 'rice|c,millet|c,corn|c,sweet potato|c,oats|c,wheat noodles|gc,steamed buns|gc', p: 'tofu,soybeans,mung beans|c,peanuts|n,walnuts|n', o: 'soy milk,sesame oil,yogurt' },
+  ru: { n: 'Russia', c: 'RUB', pi: 26, v: 'cabbage,beetroot,carrots,cucumber,tomatoes,onions,pumpkin,dill and greens', f: 'apples|m,pears|m,cranberries,bananas|s,lingonberries', m: 'eggs,chicken,herring|f,pork|r,beef|r,salmon|f$', s: 'buckwheat|c,oats|c,potatoes|c,rice|c,rye bread|gc,pearl barley|gc', p: 'lentils|c,peas|c,beans|c,sunflower seeds|n,walnuts|n', o: 'kefir,tvorog (cottage cheese),sunflower oil,yogurt' },
+  jp: { n: 'Japan', c: 'USD', pi: 52, v: 'daikon,cabbage,spinach,carrots,kabocha pumpkin,mushrooms,eggplant,komatsuna', f: 'apples|m,mandarins|m,pears|m,persimmon|s,bananas|s', m: 'eggs,chicken,mackerel|f,pork|r,salmon|f$,tuna|f$', s: 'rice|c,sweet potato|c,potatoes|c,oats|c,udon|gc,soba|gc', p: 'tofu,natto,edamame,adzuki beans|c', o: 'miso,seaweed,sesame oil,plain yogurt' },
+  br: { n: 'Brazil', c: 'USD', pi: 26, v: 'collard greens,pumpkin,chayote,carrots,tomatoes,okra,cabbage', f: 'bananas|s,papaya,oranges|m,guava,pineapple|s,avocado', m: 'eggs,chicken,tilapia|f,sardines|f,beef|r,pork|r', s: 'rice|c,cassava|c,sweet potato|c,oats|c,tapioca|c,bread|gc', p: 'black beans|c,lentils|c,chickpeas|c,peanuts|n,brazil nuts|n$', o: 'yogurt,minas cheese,olive oil' },
+  mx: { n: 'Mexico', c: 'USD', pi: 24, v: 'nopales,tomatoes,chayote,zucchini,spinach,chilies,carrots', f: 'avocado,papaya,oranges|m,guava,bananas|s,mango|s', m: 'eggs,chicken,tilapia|f,sardines|f,beef|r,pork|r', s: 'corn tortillas|c,rice|c,oats|c,potatoes|c,wheat tortillas|gc', p: 'black beans|c,pinto beans|c,lentils|c,peanuts|n,pumpkin seeds', o: 'queso fresco,yogurt,olive oil' },
+  ng: { n: 'Nigeria', c: 'USD', pi: 16, v: 'ugu (pumpkin leaves),spinach (efo),okra,tomatoes,carrots,green beans,garden eggs (eggplant)', f: 'pawpaw,bananas|s,watermelon|m,oranges|m,pineapple|s,mango|s', m: 'eggs,chicken,mackerel|f,tilapia|f,goat|r,beef|r', s: 'brown rice|c,millet|c,sweet potato|c,yam|c,cassava (garri)|c,oats|c,white rice|c', p: 'brown beans|c,black-eyed peas|c,groundnuts|n,soybeans', o: 'yogurt,groundnut oil,melon seeds' },
+  xx: { n: 'Other / not listed', c: 'USD', pi: 30, v: 'carrots,cabbage,spinach,tomatoes,onions', f: 'bananas|s,apples|m,oranges|m', m: 'eggs,chicken,fish|f', s: 'oats|c,rice|c,potatoes|c,bread|gc', p: 'lentils|c,beans|c,peanuts|n', o: 'cooking oil,yogurt,milk' }
+};
+const CURS = [['USD', 'US dollar ($)'], ['EUR', 'Euro (\u20AC)'], ['INR', 'Indian rupee (\u20B9)'], ['THB', 'Thai baht (\u0E3F)'], ['CNY', 'Chinese yuan (\u00A5)'], ['RUB', 'Russian ruble (\u20BD)']];
+const RATE0 = { USD: 1, EUR: 0.92, INR: 85, THB: 34, CNY: 7.2, RUB: 90 };
+let RATE = Object.assign({}, RATE0), rateSrc = 'approximate exchange rates', gotRates = false;
+async function getRates() {
+  if (gotRates) return; gotRates = true;
+  try {
+    const ct = new AbortController(), t = setTimeout(() => ct.abort(), 4000);
+    const r = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ct.signal }); clearTimeout(t);
+    const j = await r.json();
+    if (j && j.rates) { Object.keys(RATE0).forEach(k => { if (j.rates[k]) RATE[k] = j.rates[k]; }); rateSrc = 'live exchange rates'; }
+  } catch (e) {}
+}
+const money = (x, c) => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(x); } catch (e) { return Math.round(x) + ' ' + c; } };
+const parseIt = s => s.split(',').map(x => { const q = x.trim().split('|'); return { n: q[0], f: q[1] || '' }; });
+const BM = { keto: 1.35, gf: 1.25, dia: 1.0, heart: 1.1, chemo: 1.05, neutro: 1.05, postop: 1.15 };
+const TIERS = { tight: { v: 4, f: 2, m: 2, p: 3, s: 2, o: 2, x: false }, lean: { v: 5, f: 3, m: 3, p: 3, s: 3, o: 3, x: false }, comfy: { v: 6, f: 4, m: 4, p: 3, s: 3, o: 3, x: true }, gen: { v: 8, f: 5, m: 5, p: 4, s: 4, o: 4, x: true } };
+function allow(it, d) {
+  const f = it.f;
+  if (d === 'keto' && /[cgsm]/.test(f)) return false;
+  if (d === 'gf' && f.includes('g')) return false;
+  if (d === 'dia') { if (f.includes('s')) return false; if (f.includes('c') && !/brown|whole|millet|oat|barley|ragi|quinoa|buckwheat|jowar|bajra|lentil|bean|chickpea|dal|rajma|peas|sweet potato|porridge|rye/.test(it.n)) return false; }
+  if (d === 'heart' && f.includes('r')) return false;
+  return true;
+}
+function pickList(str, d, tier, veg, kind) {
+  let a = parseIt(str).filter(x => allow(x, d));
+  if (kind === 'm' && veg) a = a.filter(x => /egg/.test(x.n));
+  if (!tier.x) { const b = a.filter(x => !x.f.includes('$')); if (b.length) a = b; }
+  return a.slice(0, tier[kind]).map(x => x.n);
+}
+let BD = null;
+const rnd = a => a.length ? a[Math.floor(Math.random() * a.length)] : '';
+function buildMenu() {
+  const L = BD;
+  $('bd-menu').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => {
+    const b = L.s.length && Math.random() < 0.5 ? rnd(L.s) + ' with ' + rnd(L.f) : rnd(L.pr) + ' with ' + rnd(L.v);
+    const lu = L.s.length ? rnd(L.s) + ' with ' + rnd(L.pr) + ' and ' + rnd(L.v) : rnd(L.pr) + ' with ' + rnd(L.v) + ', cooked in ' + rnd(L.o);
+    const di = L.s.length ? rnd(L.pr) + ' with ' + rnd(L.v) + ' and ' + rnd(L.s) : rnd(L.pr) + ' with ' + rnd(L.v) + ' and ' + rnd(L.f);
+    const sn = Math.random() < 0.5 ? rnd(L.f) : rnd(L.o);
+    return '<div class="meal"><div class="meal-time">' + d + '</div><div class="meal-body"><b>' + b + '</b><span>lunch: ' + lu + ' &middot; snack: ' + sn + ' &middot; dinner: ' + di + '</span></div></div>';
+  }).join('');
+}
+CURS.forEach(c => { const o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; $('bd-cur').appendChild(o); });
+Object.keys(C).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = C[k].n; $('bd-ctry').appendChild(o); });
+Object.keys(D).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = D[k].n; $('bd-diet').appendChild(o); });
+$('bd-ctry').onchange = () => { $('bd-cur').value = C[$('bd-ctry').value].c; };
+$('bd-ctry').value = 'us'; $('bd-cur').value = 'USD'; $('bd-diet').value = cur;
+$('bd-go').onclick = async () => {
+  const cc = $('bd-cur').value, amt = parseFloat($('bd-amt').value), month = $('bd-per').value === 'month', dk = $('bd-diet').value, ct = C[$('bd-ctry').value], veg = $('bd-eat').value === 'veg';
+  if (!(amt > 0)) { $('bd-out').innerHTML = '<div class="note warn">Enter your budget first.</div>'; return; }
+  $('bd-out').innerHTML = '<div class="tl">Kemp is designing your diet...</div>';
+  await getRates();
+  const weeks = month ? 4.33 : 1, wkLocal = amt / weeks, wkUsd = wkLocal / RATE[cc];
+  const need = ct.pi * BM[dk] * (veg ? 0.85 : 1), ratio = wkUsd / need;
+  const tk = ratio < 0.6 ? 'tight' : ratio < 1 ? 'lean' : ratio < 1.6 ? 'comfy' : 'gen', T = TIERS[tk];
+  const verdict = { tight: 'Very tight. This covers about ' + Math.round(ratio * 100) + '% of a typical week of this diet here, so Kemp picked the cheapest staples. Dried beans or lentils, eggs and seasonal vegetables will stretch it furthest.', lean: 'Lean but workable. Kemp chose affordable everyday foods and skipped premium items.', comfy: 'Comfortable. There is room for variety, including some pricier items.', gen: 'Generous. Room for fish, berries, nuts and other premium foods.' }[tk];
+  const L = { v: pickList(ct.v, dk, T, veg, 'v'), f: pickList(ct.f, dk, T, veg, 'f'), s: pickList(ct.s, dk, T, veg, 's'), o: pickList(ct.o, dk, T, veg, 'o') };
+  const mm = pickList(ct.m, dk, T, veg, 'm'), pp = pickList(ct.p, dk, T, veg, 'p');
+  L.pr = mm.concat(pp); if (!L.pr.length) L.pr = ['eggs']; BD = L;
+  const sp = dk === 'keto' ? { v: 0.30, f: 0.05, m: 0.40, s: 0, o: 0.25 } : { v: 0.25, f: 0.15, m: 0.35, s: 0.15, o: 0.10 };
+  const row = (t, k, arr, extra) => '<div class="bd-cat"><b>' + t + '</b>' + (sp[k] ? ' about ' + money(wkLocal * sp[k], cc) + ' a week' : '') + ': ' + (arr.length ? arr.join(', ') : extra) + '</div>';
+  $('bd-out').innerHTML =
+    '<div class="note"><b>Your budget:</b> ' + money(amt, cc) + ' for ' + (month ? '1 month (about ' + money(wkLocal, cc) + ' a week)' : '1 week') + ' in ' + ct.n + '. A typical week of this diet costs roughly ' + money(need * RATE[cc], cc) + '. <div class="tl">' + verdict + '</div></div>' +
+    '<h2 style="margin:16px 0 0">Weekly shopping list</h2>' +
+    row('Vegetables', 'v', L.v, '') + row('Fruit', 'f', L.f, '') + row('Protein', 'm', L.pr, '') +
+    row('Staples', 's', L.s, 'none on this low-carb diet, so use extra vegetables and healthy fats') + row('Extras', 'o', L.o, '') +
+    '<h2 style="margin:18px 0 0">Sample week</h2><div id="bd-menu"></div>' +
+    '<div class="row"><button class="btn sm ghost" id="bd-shuf">Reshuffle menu</button></div>' +
+    '<div class="bd-cat"><b>Kemp tip:</b> ' + D[dk].t + '</div>' +
+    '<div class="bd-cat"><b>Avoid on this diet:</b> ' + D[dk].f[2][1] + '</div>' +
+    ((dk === 'chemo' || dk === 'neutro') ? '<div class="bd-cat"><b>Food safety:</b> cook meat, fish and eggs thoroughly, wash produce well, and choose pasteurized dairy. Your oncology team\'s list comes first.</div>' : '') +
+    ((month) ? '<div class="bd-cat">Shop weekly and repeat or rotate this list for the month. Fresh food keeps better in smaller shops.</div>' : '') +
+    '<div class="tl">Based on ' + rateSrc + '. Prices are estimates and vary by city and season.</div>';
+  $('bd-shuf').onclick = buildMenu; buildMenu();
+};
+showOut('');
 drawLog();
 render(false);
 </script>
@@ -653,7 +859,7 @@ render(false);
 (function () {
   const pet = document.getElementById('pet'), svg = document.getElementById('petsvg'), pt = document.getElementById('pt');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = 40, y = innerHeight - 120, tx = x, ty = y, face = 1, wait = 0, rest = reduce, last = performance.now();
+  let spd = 160, hintT = 0, x = 40, y = innerHeight - 120, tx = x, ty = y, face = 1, wait = 0, rest = reduce, last = performance.now();
   if (rest) pet.classList.add('rest');
   const newTarget = () => { tx = Math.random() * Math.max(10, innerWidth - 110); ty = innerHeight * 0.25 + Math.random() * Math.max(10, innerHeight * 0.75 - 100); };
   pet.onclick = () => {
@@ -670,7 +876,7 @@ render(false);
       else {
         const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
         if (d < 6) { wait = 0.6 + Math.random() * 2.2; newTarget(); }
-        else { const v = 160 * dt; x += dx / d * v; y += dy / d * v; if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1; pet.classList.remove('idle'); }
+        else { const v = spd * dt; x += dx / d * v; y += dy / d * v; if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1; pet.classList.remove('idle'); }
       }
     }
     x = Math.min(x, innerWidth - 100); y = Math.min(y, innerHeight - 80);
@@ -678,6 +884,12 @@ render(false);
     svg.style.transform = 'scaleX(' + face + ')';
     requestAnimationFrame(tick);
   }
+  window.kempFox = { mood(m, msg) {
+    spd = m === 'great' ? 260 : 160; rest = m === 'rough';
+    pet.classList.toggle('rest', rest); pet.classList.toggle('hop', m === 'great');
+    pt.textContent = msg; pet.classList.add('hint'); clearTimeout(hintT);
+    if (!rest) hintT = setTimeout(() => pet.classList.remove('hint'), 9000);
+  } };
   requestAnimationFrame(tick);
 })();
 </script>
@@ -841,12 +1053,17 @@ render(false);
     const al = [...q('pf-al').querySelectorAll('input:checked')].map(i => i.value);
     const d = { product: 'kemp. Moringa & Nuts Protein Powder', name: f.get('name').trim(), email: f.get('email').trim(), phone: f.get('phone').trim(), allergies: al.join(', ') || 'none ticked', note: f.get('note').trim() };
     if (PREORDER.sheet) {
-      q('pf-send').disabled = true;
+      const btn = q('pf-send'); btn.disabled = true; btn.textContent = 'Sending...';
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
       try {
-        await fetch(PREORDER.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+        const r = await fetch(PREORDER.sheet, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), signal: ctl.signal });
+        const t = (await r.text()).trim();
+        if (t !== 'ok') throw new Error(t.slice(0, 120) || 'no reply');
         thanks(d.name, 'We have your pre-order request and will contact you soon. We will read your allergy details carefully.');
-      } catch (x) { showErr('Something went wrong sending your pre-order. Please check your connection and try again.'); }
-      q('pf-send').disabled = false;
+      } catch (x) {
+        showErr(x.name === 'AbortError' ? 'This is taking too long. Please try again.' : 'We could not save your pre-order (' + (x.message || 'error') + '). Please try again.');
+      }
+      clearTimeout(to); btn.disabled = false; btn.textContent = 'Send pre-order';
     } else if (PREORDER.endpoint) {
       q('pf-send').disabled = true;
       try {
