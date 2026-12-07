@@ -1,0 +1,17 @@
+{
+  "name": "kemp",
+  "version": "1.0.0",
+  "description": "Diet & Recovery Recipe Planner",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for static HTML'",
+    "lint": "echo 'No linter configured yet'"
+  },
+  "keywords": ["diet", "recovery", "recipe", "planner"],
+  "author": "kemp",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
